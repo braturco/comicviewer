@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Punch Man Webcomic Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>One Punch Man Webcomic Viewer</h1>
+    </header>
+    <main>
+        <div id="chapter-list">
+            <h2>Chapters</h2>
+            <ul id="chapters"></ul>
+        </div>
+        <div id="viewer" style="display: none;">
+            <div id="viewer-header">
+                <button id="back-to-chapters">Back to Chapters</button>
+                <h2 id="current-chapter-title"></h2>
+                <div id="navigation">
+                    <button id="prev-page">Previous</button>
+                    <span id="page-info"></span>
+                    <button id="next-page">Next</button>
+                </div>
+                <button id="toggle-mode">Story Mode</button>
+            </div>
+            <div id="image-container">
+                <div id="loading" style="display: none;">Loading...</div>
+                <div id="pages-wrapper">
+                    <img id="left-page" src="" alt="Left Page" style="display: none;">
+                    <div id="book-center"></div>
+                    <img id="right-page" src="" alt="Right Page" style="display: none;">
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
