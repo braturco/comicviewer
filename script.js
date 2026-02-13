@@ -34,7 +34,12 @@ function openChapter(chapterKey) {
     document.getElementById('chapter-list').style.display = 'none';
     document.getElementById('viewer').style.display = 'block';
     document.getElementById('current-chapter-title').textContent = comicData.chapters[chapterKey].title;
+    updateStoryChapterInfo();
     updatePage();
+}
+
+function updateStoryChapterInfo() {
+    document.getElementById('story-chapter-info').textContent = `Chapter ${currentChapter}`;
 }
 
 function updatePage() {
@@ -83,6 +88,7 @@ function updatePage() {
         };
         rightImg.onerror = () => loadingElement.textContent = 'Failed to load image';
         document.getElementById('page-info').textContent = `${currentPageIndex + 1} / ${images.length}`;
+        document.getElementById('story-page-info').textContent = `${currentPageIndex + 1} / ${images.length}`;
         document.getElementById('prev-page').disabled = currentPageIndex === 0;
         document.getElementById('next-page').disabled = currentPageIndex >= images.length - 1;
     } else {
@@ -130,6 +136,9 @@ function prevPage() {
         if (currentPageIndex > 0) {
             currentPageIndex--;
             updatePage();
+        } else {
+            // Beginning of chapter, load previous chapter
+            loadPrevChapter();
         }
     } else {
         if (currentPageIndex > 0) {
@@ -150,6 +159,9 @@ function nextPage() {
         if (currentPageIndex < images.length - 1) {
             currentPageIndex++;
             updatePage();
+        } else {
+            // End of chapter, load next chapter
+            loadNextChapter();
         }
     } else {
         if (currentPageIndex + 1 < images.length) {
@@ -167,6 +179,38 @@ function nextPage() {
 function backToChapters() {
     document.getElementById('viewer').style.display = 'none';
     document.getElementById('chapter-list').style.display = 'block';
+}
+
+function loadNextChapter() {
+    const chapterKeys = Object.keys(comicData.chapters).sort((a, b) => parseInt(b) - parseInt(a));
+    const currentIndex = chapterKeys.indexOf(currentChapter);
+    if (currentIndex > 0) { // Since sorted descending, next is previous in array
+        const nextChapterKey = chapterKeys[currentIndex - 1];
+        currentChapter = nextChapterKey;
+        currentPageIndex = 0;
+        document.getElementById('current-chapter-title').textContent = comicData.chapters[nextChapterKey].title;
+        updateStoryChapterInfo();
+        updatePage();
+    } else {
+        // No more chapters
+        const loadingElement = document.getElementById('loading');
+        loadingElement.textContent = 'End of comic';
+        loadingElement.style.display = 'block';
+    }
+}
+
+function loadPrevChapter() {
+    const chapterKeys = Object.keys(comicData.chapters).sort((a, b) => parseInt(b) - parseInt(a));
+    const currentIndex = chapterKeys.indexOf(currentChapter);
+    if (currentIndex < chapterKeys.length - 1) {
+        const prevChapterKey = chapterKeys[currentIndex + 1];
+        currentChapter = prevChapterKey;
+        const images = comicData.chapters[prevChapterKey].groups['/r/OnePunchMan'];
+        currentPageIndex = images.length - 1; // Go to last page of previous chapter
+        document.getElementById('current-chapter-title').textContent = comicData.chapters[prevChapterKey].title;
+        updateStoryChapterInfo();
+        updatePage();
+    }
 }
 
 // Event listeners
@@ -188,6 +232,8 @@ document.getElementById('toggle-mode').addEventListener('click', () => {
     }
     updatePage();
 });
+
+document.getElementById('story-back-button').addEventListener('click', backToChapters);
 
 // Keyboard navigation
 document.addEventListener('keydown', (e) => {
@@ -219,3 +265,6 @@ header.addEventListener('mouseleave', () => {
         header.classList.add('hidden');
     }, 1000); // Delay before hiding again
 });
+
+// Initialize
+fetchComicData();

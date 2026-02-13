@@ -39,6 +39,8 @@ main {
 
 #chapter-list {
     margin-bottom: 2rem;
+    max-height: 70vh;
+    overflow-y: auto;
 }
 
 #chapters {
@@ -201,7 +203,58 @@ button:hover {
     object-fit: contain;
 }
 
+/* Story Mode Header */
+#story-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+    z-index: 1000;
+    gap: 1rem;
+}
+
+.story-chapter-info {
+    color: #888;
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+.story-page-info {
+    color: #888;
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+.story-back-button {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.story-back-button:hover {
+    background-color: rgba(136, 136, 136, 0.2);
+    color: #aaa;
+}
+
 /* Story Mode Styles */
+.story-mode #viewer-header {
+    display: none;
+}
+
+.story-mode #story-header {
+    display: flex;
+}
+
 .story-mode #image-container {
     height: 100vh;
     display: flex;
